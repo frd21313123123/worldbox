@@ -94,7 +94,7 @@ dotnet run --project tests/SnapshotTests.csproj -c Release
 dotnet run --project tests/GameAdapterContractTests.csproj -c Release
 ```
 
-- `.github/workflows/ci.yml`: runs these tests on push, pull request and manually, uploads source as an artifact even on failure.
+- `.github/workflows/ci.yml` runs these tests on pushes, pull requests and manual runs. Failed tests and manual runs retain a source snapshot for three days. Each preview release includes a source ZIP from the tested commit.
 - A public-reference Windows job attempts to build and package an **experimental** `WorldBoxMultiplayer.dll` and Steamworks.NET managed runtime into a Windows ZIP on `main`. An additional private-reference build job is gated by `ENABLE_GAME_BUILD=true` and private reference archive secrets. See [docs/CI.md](docs/CI.md).
 - The workflow never redistributes WorldBox or Worldfall proprietary DLLs. Public Unity/BepInEx/Steamworks compilation checks are NOT evidence the plugin loads in the installed game.
 - Project repository: https://github.com/frd21313123123/worldbox . The `scripts/publish-to-github.ps1` helper is only for creating a separate new repository.
